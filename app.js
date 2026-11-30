@@ -1,9 +1,14 @@
 /* ===== IMAGE PLACEHOLDER: put your photos in assets/images/ and change these paths ===== */
 const IMAGE_ASSETS = {
-  hero: '.hero-collection.jpg',
-  shoesRunner: '.shoe-runner.jpg', shoesBoots: './assets/images/shoe-boots.jpg', shoesCourt: './assets/images/shoe-court.jpg',
-  clothesJacket: '.clothes-jacket.jpg', clothesHoodie: './assets/images/clothes-hoodie.jpg', clothesShirtSet: './assets/images/clothes-shirt-set.jpg',
-  defaultShoes: '.shoe-runner.jpg', defaultClothes: './assets/images/clothes-jacket.jpg'
+  hero: './hero-collection.jpg',
+  shoesRunner: './shoe-runner.jpg',
+  shoesBoots: './shoe-boots.jpg',
+  shoesCourt: './shoe-court.jpg',
+  clothesJacket: './clothes-jacket.jpg',
+  clothesHoodie: './clothes-hoodie.jpg',
+  clothesShirtSet: './clothes-shirt-set.jpg',
+  defaultShoes: './shoe-runner.jpg',
+  defaultClothes: './clothes-jacket.jpg'
 };
 
 /* ===== Helpers ===== */
