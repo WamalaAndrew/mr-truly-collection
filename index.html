@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mr. Truly Collection | Shoes &amp; Clothes,Busega RoundAbout- Kampala</title>
+  <!-- Google Fonts: Plus Jakarta Sans (headings), DM Sans (body), JetBrains Mono (numbers) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap bar">
+      <button class="brand" data-act="nav" data-v="home">MR. TRULY COLLECTION<span class="dot">.</span></button>
+      <nav class="tabs" aria-label="Main">
+        <button data-act="nav" data-v="shop">Shop</button>
+        <button data-act="nav" data-v="shop">New Arrival</button>
+        <button data-act="nav" data-v="about">About Us</button>
+        <button data-act="nav" data-v="orders">My Orders</button>
+      </nav>
+      <div class="hright">
+        <button class="hbtn" id="acct" data-act="acct">Sign in</button>
+        <button class="hbtn" data-act="bag" aria-label="Open bag">Cart (<span id="count">0</span>)</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" id="view"></main>
+
+  <footer class="foot3">
+    <div class="in">
+      <div class="f-top">
+        <div>
+          <h3>SUBSCRIBE TO OUR MONTHLY<br>NEWSLETTER</h3>
+          <form id="nl" class="nl"><input type="email" required placeholder="Enter your email" aria-label="Email address"><button class="pill sm" type="submit">SUBSCRIBE</button></form>
+          <p id="nlmsg" class="small"></p>
+        </div>
+        <nav class="f-links" aria-label="Footer">
+          <button data-act="shopcat" data-v="Shoes">SHOES</button><button data-act="nav" data-v="about">ABOUT US</button>
+          <button data-act="shopcat" data-v="Clothes">CLOTHES</button><button data-act="nav" data-v="orders">MY ORDERS</button>
+          <button data-act="nav" data-v="shop">NEW ARRIVAL</button><button data-act="acct">SIGN IN</button>
+        </nav>
+      </div>
+      <div class="f-bot">
+        <div class="wordmark">MR. TRULY<br>COLLECTION<span>.</span></div>
+        <div class="f-side"><p>Quality shoes and clothes in Busega RoundAbouKampala, priced in Ugandan Shillings (UGX).</p><p class="dev">Developed by WAMALA ANDREW &middot; Reg. No. BAIT/23D/U/F0152</p></div>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="mnav" aria-label="Mobile">
+    <button data-act="nav" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8v10H3z"/></svg>Home</button>
+    <button data-act="nav" data-v="shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 016 0"/></svg>Shop</button>
+    <button data-act="nav" data-v="orders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h14v16H5z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>Orders</button>
+    <button data-act="nav" data-v="about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v1"/></svg>About</button>
+  </nav>
+
+  <div class="backdrop" id="bd" hidden></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-label="Shopping bag" aria-hidden="true"></aside>
+  <div class="modal" id="modal" role="dialog" aria-modal="true" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>
