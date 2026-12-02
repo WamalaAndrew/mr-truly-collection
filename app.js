@@ -11,6 +11,7 @@ const IMAGE_ASSETS = {
   defaultClothes: './clothes-jacket.jpg'
 };
 
+
 /* ===== Helpers ===== */
 const $ = s => document.querySelector(s);
 const fmt = n => 'UGX ' + Math.round(n).toLocaleString('en-US');
@@ -72,7 +73,8 @@ const views = {
     <section class="full grey" id="shop"><div class="in"><h2 class="bs-title">BEST SELLER</h2><p class="bs-sub small" style="margin:0 auto 22px;text-align:center">Quality shoes and clothes at fair prices, all in Ugandan Shillings.</p><div class="tools"><div class="pills">${seg(['All', 'Shoes', 'Clothes'], S.cat, 'cat')}</div><input class="search" id="q" type="search" placeholder="Search shoes, jackets, hoodies..." aria-label="Search products" value="${esc(S.q)}"></div><div class="grid4" id="list"></div><p class="center"><button class="pill" data-act="more">${S.more ? 'Show less' : 'View all collection'}</button></p></div></section>
     <section class="words" aria-hidden="true">${products.slice(0, 5).map(p => `<span>${esc(p.name.toUpperCase())}</span>`).join('')}<div class="tilt">${img('defaultClothes', 'Feature Photo', '1:1 · Model')}</div></section>
     <section class="full dark"><div class="in"><div class="dh"><h2 class="mega2">NEW<br>ARRIVALS</h2><div class="h-label"><b>QUALITY<br>SHOES &amp; CLOTHES</b><button class="circ w" data-act="nav" data-v="shop" aria-label="Shop now">→</button></div></div><div class="tri">${products.slice(3, 6).map((p, i) => `<button class="t" data-act="detail" data-id="${p.id}">${i === 1 ? '<span class="off">NEW<br>SEASON</span>' : ''}${img(p.img, p.sku, '3:4 · ' + p.cat)}<b>${esc(p.name)}</b><small>${fmt(p.price)}</small></button>`).join('')}</div></div></section>
-    <section class="fb"><h2>HAPPY CLIENTS<br>FEEDBACK</h2><div class="avs"><i></i><i></i><i></i> Kampala shoppers</div><blockquote>"${esc(T[S.t].q)}"</blockquote><div class="who"><b>${T[S.t].n}</b><small>${T[S.t].r}</small></div><div class="ctl"><button class="circ" data-act="tm" data-d="-1" aria-label="Previous review">←</button><button class="circ" data-act="tm" data-d="1" aria-label="Next review">→</button></div></section>`,
+    <section class="fb"><h2>HAPPY CLIENTS<br>FEEDBACK</h2><div class="avs"><i></i><i></i><i></i> Kampala shoppers</div><blockquote>"${esc(T[S.t].q)}"</blockquote><div class="who"><b>${T[S.t].n}</b><small>${T[S.t].r}</small></div><div class="ctl"><button class="circ" data-act="tm" data-d="-1" aria-label="Previous review">←</button><button class="circ" data-act="tm" data-d="1" aria-label="Next review">→</button></div></section>
+    <section class="contact" id="contact"><h2>TALK TO<br>MR. TRULY</h2><p>Questions about sizes, prices or delivery? Send a message and we will reply as soon as we can.</p><div class="row"><a class="pill" href="https://wa.me/256709803019?text=Hello%20Mr.%20Truly%20Collection%2C%20I%20would%20like%20to%20ask%20about%20your%20shoes%20and%20clothes." target="_blank" rel="noopener">Chat on WhatsApp</a><a class="pill light" href="mailto:mulondonicholas001@gmail.com">Email us</a><a class="pill light" href="tel:+256709803019">Call +256 709 803 019</a></div></section>`,
   orders: () => `<div class="head">${seg(['All', 'Pending', 'Processing', 'Shipped', 'Delivered'], S.ost, 'ost')}<input class="search" id="oq" type="search" placeholder="Order #, customer, or item..." aria-label="Search orders" value="${esc(S.oq)}"></div><div id="list"></div>`,
   about: () => `<section class="card prose"><h2>About Mr. Truly Collection</h2><p>Mr. Truly Collection is a Kampala store selling carefully chosen Shoes and Clothes. Every price is in Ugandan Shillings, and orders are delivered across the city or collected at the counter.</p><p>Delivery is free on orders over UGX 250,000. Smaller orders pay UGX 10,000. You can pay with Mobile Money, Cash on Delivery or Card.</p><p>Each order moves through Pending, Processing, Shipped and Delivered, and you can follow it on the Orders page.</p></section>
     <section class="card prose"><h2>About this website</h2><p>Developed by <b>Wamala Andrew</b></p><p>Registration number: <span class="mono">BAIT/23D/U/F0152</span></p><p>Built with HTML, CSS and vanilla JavaScript.</p></section>`
@@ -154,7 +156,7 @@ function signin() {
 
 /* ===== Events ===== */
 const A = {
-  nav: d => { const sh = d.v === 'shop'; S.view = sh ? 'home' : d.v; closeAll(); render(); sh ? $('#shop').scrollIntoView({ behavior: 'smooth' }) : scrollTo(0, 0); },
+  nav: d => { const sec = { shop: 'shop', contact: 'contact' }[d.v]; S.view = sec ? 'home' : d.v; closeAll(); render(); sec ? $('#' + sec).scrollIntoView({ behavior: 'smooth' }) : scrollTo(0, 0); },
   login, acct: () => { if (user) { user = null; localStorage.removeItem('truly_user_v1'); count(); } else login(); },
   shopcat: d => { S.cat = d.v; S.view = 'home'; closeAll(); render(); $('#shop').scrollIntoView({ behavior: 'smooth' }); },
   more: () => { S.more = !S.more; render(); },
