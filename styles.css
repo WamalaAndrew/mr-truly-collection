@@ -229,3 +229,15 @@ input[type=email]{border:1px solid var(--border-default);border-radius:10px;padd
 .brand{white-space:nowrap;font-size:15px}
 @media(min-width:768px){.brand{font-size:22px}}
 .wordmark{font-size:clamp(48px,13vw,170px)}
+
+/* Contact section and WhatsApp button */
+.contact{background:#ebebed;border-radius:28px;padding:48px 24px;text-align:center;margin-bottom:32px}
+.contact h2{font-size:clamp(40px,8vw,92px);line-height:.92;font-weight:800;letter-spacing:-.05em;margin:0 0 14px}
+.contact p{max-width:46ch;margin:0 auto 22px}
+.contact .row{justify-content:center}
+a.pill{text-decoration:none}
+.wa{position:fixed;right:16px;bottom:72px;z-index:25}
+@media(min-width:768px){.wa{bottom:20px}}
+.f-links a{color:#141414;text-decoration:none;min-height:28px;display:flex;align-items:center}
+.f-links a:hover{color:var(--accent-orange)}
+.f-side a{color:#141414;font-weight:600}
